@@ -1,0 +1,419 @@
+---
+import '../assets/lectern/lectern.css';
+import '../assets/lectern/uniform.css';
+---
+
+<article aria-labelledby="lectern">
+  <h2 id="lectern" class="flex text-title font-[650]">
+    <a
+      href="https://github.com/kafinskicc/lectern"
+      aria-label="Lectern on GitHub"
+      class="my-[calc((1lh-var(--target))/2)] inline-flex min-h-(--target) items-center gap-0.25"
+    >
+      Lectern
+      <svg
+        class="size-1 fill-none stroke-current"
+        viewBox="0 0 24 24"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 19 19 5M6 5h13v13" />
+      </svg>
+    </a>
+  </h2>
+  <p class="mt-0.5">
+    I rebuilt four Minecraft fonts to bring back the missing glyphs and that{' '}
+    <span class="whitespace-nowrap">one-pixel</span> shadow.
+  </p>
+
+  <div class="specimen mt-1 rounded-[--spacing(1)] bg-surface px-1 py-0.5">
+    <script is:inline>
+      {
+        const { style } = document.currentScript.parentElement;
+        const alignToPixelGrid = () => {
+          const ratio = window.devicePixelRatio;
+          style.setProperty('--pixel', `${1 / ratio}px`);
+          const resolution = matchMedia(`(resolution: ${ratio}dppx)`);
+          resolution.addEventListener('change', alignToPixelGrid, { once: true });
+        };
+        alignToPixelGrid();
+      }
+    </script>
+    <div class="typeface">
+      <textarea
+        id="lectern-sample"
+        aria-label="Edit sample"
+        rows="1"
+        dir="auto"
+        placeholder="Type here"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        class="block resize-none content-center text-start text-accent placeholder:text-muted"
+      >Kwitną wiśnie</textarea>
+    </div>
+    <div class="flex flex-wrap items-center justify-between text-small">
+      <div class="family-picker">
+        <select aria-label="Typeface" aria-controls="lectern-sample" class="action">
+          <option value="default">Default</option>
+          <option value="enchanting">Enchanting</option>
+          <option value="illager">Illager</option>
+          <option value="uniform">Uniform</option>
+        </select>
+      </div>
+      <div role="group" aria-label="Text style" class="flex items-center">
+        <label class="icon-action format" title="Bold">
+          <input type="checkbox" id="lectern-bold" aria-label="Bold" aria-controls="lectern-sample" />
+          <svg viewBox="0 0 24 24" stroke-width="3" aria-hidden="true">
+            <path d="M6.5 5h6a3.5 3.5 0 0 1 0 7h-6M6.5 12h7a3.5 3.5 0 0 1 0 7h-7V5" />
+          </svg>
+        </label>
+        <label class="icon-action format" title="Italic">
+          <input type="checkbox" id="lectern-italic" aria-label="Italic" aria-controls="lectern-sample" />
+          <svg viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true">
+            <path d="M10 5h8M6 19h8M14 5l-4 14" />
+          </svg>
+        </label>
+        <label class="action shadow-control">
+          <input type="checkbox" role="switch" aria-controls="lectern-sample" checked />
+          Shadow
+        </label>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .specimen {
+    container-type: inline-size;
+    --base: Lectern, 'Lectern Uniform';
+    --base-shadow: 'Lectern Shadow', 'Lectern Uniform Shadow';
+    --pixels-per-em: 8;
+  }
+
+  .specimen:has([value='enchanting']:checked) {
+    --plain: 'Lectern Enchanting', var(--base);
+    --shaded: 'Lectern Enchanting Shadow', var(--base-shadow);
+  }
+
+  .specimen:has([value='illager']:checked) {
+    --plain: 'Lectern Illager', var(--base);
+    --shaded: 'Lectern Illager Shadow', var(--base-shadow);
+  }
+
+  .specimen:has([value='uniform']:checked) {
+    --plain: 'Lectern Uniform';
+    --shaded: 'Lectern Uniform Shadow';
+    --pixels-per-em: 16;
+  }
+
+  .typeface {
+    font-family: var(--plain, var(--base)), var(--font-sans);
+    font-synthesis: none;
+    font-weight: 400;
+  }
+
+  #lectern-sample {
+    --step: calc(var(--pixels-per-em) * var(--pixel, 1px));
+    --floor: round(up, max(16px, 1rem), 8 * var(--pixel, 1px));
+    --display-size: min(100cqi / 8, 2 * var(--text-copy));
+    --fit: min(100cqi / var(--advance, 8), var(--display-size) / var(--lines, 1));
+    --leading: calc(15 / 8);
+    --overhang: 0.25em;
+    width: calc(100% + 2 * var(--overhang));
+    margin-inline: calc(-1 * var(--overhang));
+    padding-inline: var(--overhang);
+    height: calc(var(--leading) * max(2 * var(--floor), var(--display-size)));
+    font-size: max(round(up, var(--floor), var(--step)), round(down, var(--fit), var(--step)));
+    line-height: var(--leading);
+    letter-spacing: normal;
+    scrollbar-width: thin;
+    outline: none;
+  }
+
+  @supports font-tech(color-COLRv1) {
+    .specimen:has([role='switch']:checked) .typeface {
+      font-family: var(--shaded, var(--base-shadow)), var(--font-sans);
+    }
+  }
+
+  @supports not font-tech(color-COLRv1) {
+    .specimen:has([role='switch']:checked) #lectern-sample:not(:placeholder-shown) {
+      --offset: calc(1em / var(--pixels-per-em));
+      text-shadow: var(--offset) var(--offset) color-mix(in srgb, currentColor 25%, black);
+    }
+  }
+
+  .specimen:has(#lectern-bold:checked) .typeface {
+    font-weight: 700;
+  }
+
+  .specimen:has(#lectern-italic:checked) .typeface {
+    font-style: italic;
+  }
+
+  #lectern-sample::placeholder {
+    font-family: Lectern, var(--font-sans);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  #lectern-sample::selection {
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 33%, var(--color-night));
+  }
+
+  .family-picker {
+    --chevron: 0.425em;
+    display: flex;
+    position: relative;
+    align-items: center;
+    margin-inline-start: -0.5em;
+    color: var(--color-muted);
+  }
+
+  .family-picker::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0.5em;
+    width: var(--chevron);
+    aspect-ratio: 1;
+    border: solid currentColor;
+    border-width: 0 0.1em 0.1em 0;
+    transform: translateY(-25%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .family-picker:has(:open)::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  select {
+    appearance: none;
+    field-sizing: content;
+    padding-inline: 0.5em calc(1em + var(--chevron));
+    border: 0;
+    background: transparent;
+    outline-offset: -1px;
+  }
+
+  select:open {
+    outline: none;
+  }
+
+  @supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      display: none;
+    }
+
+    select::picker(select) {
+      padding: 0.25em;
+      margin-block: 0.25em;
+      border: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+      border-radius: 0.75em;
+      background: var(--color-surface);
+      color: var(--color-ink);
+      box-shadow: 0 0.5em 1.5em var(--color-night);
+    }
+
+    option {
+      min-height: var(--target);
+      padding-inline: 0.75em;
+      gap: 1em;
+      border-radius: 0.5em;
+      cursor: pointer;
+    }
+
+    option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+    }
+
+    option:checked {
+      color: var(--color-accent);
+    }
+
+    option:is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+      outline-offset: -2px;
+    }
+  }
+
+  .format,
+  .shadow-control {
+    position: relative;
+  }
+
+  .format {
+    font-size: var(--text-copy);
+  }
+
+  .format svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .format input,
+  .shadow-control input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    appearance: none;
+    cursor: inherit;
+  }
+
+  .format:has(:checked),
+  .shadow-control:has(:checked) {
+    color: var(--color-accent);
+
+    &::before {
+      content: '';
+      position: absolute;
+      height: calc(1.5 * var(--text-copy));
+      border-radius: 0.375em;
+      background: color-mix(in srgb, currentColor 14%, transparent);
+      outline: 1px solid transparent;
+      pointer-events: none;
+    }
+  }
+
+  .format:has(:checked)::before {
+    aspect-ratio: 1;
+  }
+
+  @container (width < 17em) {
+    .format {
+      width: 2em;
+    }
+
+    .shadow-control {
+      --pad: calc(0.25 * var(--text-copy));
+      margin-inline: var(--pad) calc(-1 * var(--pad));
+      padding-inline: var(--pad);
+    }
+
+    .shadow-control:has(:checked)::before {
+      inset-inline: 0;
+    }
+  }
+
+  @container (width >= 17em) {
+    .shadow-control {
+      margin-inline-start: 0.5em;
+    }
+
+    .shadow-control:has(:checked) {
+      color: var(--color-muted);
+    }
+
+    .shadow-control:has(:checked)::before {
+      content: none;
+    }
+
+    .shadow-control:is(:hover, :focus-within) {
+      color: var(--color-ink);
+    }
+
+    .shadow-control input {
+      position: static;
+      appearance: auto;
+      width: auto;
+      height: auto;
+    }
+
+    @media (forced-colors: none) {
+      .shadow-control input {
+        appearance: none;
+        width: 1.875em;
+        padding: 0.1875em;
+        border-radius: 1em;
+        background: currentColor;
+      }
+
+      .shadow-control input::after {
+        content: '';
+        display: block;
+        width: 50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--color-night);
+      }
+
+      .shadow-control input:checked {
+        background: var(--color-accent);
+      }
+
+      .shadow-control input:checked::after {
+        translate: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .shadow-control input::after {
+        transition: translate 0.15s var(--out);
+      }
+    }
+  }
+</style>
+
+<script>
+  const sample = document.querySelector<HTMLTextAreaElement>('#lectern-sample');
+  const typeface = sample?.closest('.typeface');
+  const metrics = document.createElement('canvas').getContext('2d');
+
+  if (sample && typeface && metrics) {
+    const shown = getComputedStyle(sample);
+    const chosen = getComputedStyle(typeface);
+
+    const measureSize = 16;
+
+    const fit = () => {
+      const { fontFamily, fontStyle, fontWeight } = shown;
+      metrics.font = `${fontStyle} ${fontWeight} ${measureSize}px ${fontFamily}`;
+      const lines = sample.value.split('\n');
+      let widest = measureSize;
+      for (const line of lines) {
+        widest = Math.max(widest, metrics.measureText(line).width);
+      }
+      sample.style.setProperty('--advance', String(widest / measureSize));
+      sample.style.setProperty('--lines', String(lines.length));
+    };
+
+    const showChosenTypeface = () => {
+      for (const property of ['font-family', 'font-style', 'font-weight', '--pixels-per-em']) {
+        sample.style.setProperty(property, chosen.getPropertyValue(property));
+      }
+      fit();
+    };
+
+    let pending: Promise<FontFace[]> | undefined;
+    sample.closest('.specimen')?.addEventListener('input', async ({ target }) => {
+      if (target === sample) {
+        fit();
+        if (!pending) return;
+      }
+
+      const { fontFamily, fontStyle, fontWeight } = chosen;
+      const [family] = fontFamily.split(',');
+      const font = `${fontStyle} ${fontWeight} ${measureSize}px ${family}`;
+      const loading = document.fonts.load(font, sample.value);
+      pending = loading;
+      await loading.catch(() => undefined);
+      if (pending !== loading) return;
+      pending = undefined;
+      showChosenTypeface();
+    });
+    document.fonts.addEventListener('loadingdone', fit);
+    showChosenTypeface();
+  }
+</script>

@@ -1,0 +1,184 @@
+@import 'tailwindcss' source('../');
+
+@theme {
+  --font-sans:
+    Nunito, 'Nunito Fallback', 'Nunito Fallback Roboto', -apple-system, system-ui, sans-serif;
+  --color-night: #0a0a0a;
+  --color-surface: #1a1a1a;
+  --color-ink: #d4d4d4;
+  --color-muted: #a3a3a3;
+  --color-accent: #f58aa0;
+  --text-copy: clamp(1.125rem, 0.875rem + 0.4vw, 2rem);
+  --text-copy--line-height: 1.6;
+  --text-copy--letter-spacing: -0.005em;
+  --text-small: calc(0.875 * var(--text-copy));
+  --text-title: calc(1.25 * var(--text-copy));
+  --text-title--line-height: 1.25;
+  --spacing: var(--text-copy);
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url('/fonts/nunito-basic-latin.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url('/fonts/nunito-latin-ext.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 103%;
+  ascent-override: 98.2%;
+  descent-override: 34.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Nunito Fallback Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 102.2%;
+  ascent-override: 98.9%;
+  descent-override: 34.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --out: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+::selection {
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-accent) 40%, var(--color-night));
+}
+
+:where(a, button, input, select) {
+  border-radius: --spacing(0.5);
+}
+
+:focus-visible,
+.specimen:has(textarea:focus-visible) {
+  outline: max(2px, 0.125rem) solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+main {
+  --branch: min(46vw, 34em, 80svh, 100vw - 24em);
+  --target: max(44px, 2em);
+  --gutter: clamp(--spacing(1), 5vw, --spacing(4));
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1fr) var(--branch);
+  align-content: center;
+  align-items: center;
+  padding-block: min(6svh, --spacing(4));
+}
+
+.scene {
+  grid-area: 1 / 2;
+}
+
+.column {
+  width: min(26em, 100% - 2 * var(--gutter));
+  justify-self: center;
+}
+
+.column,
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: --spacing(2);
+}
+
+.icon-action {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.icon-action:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+}
+
+.icon-action svg {
+  width: 1em;
+  height: 1em;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: --spacing(0.5);
+  min-height: var(--target);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.action:is(:hover, :focus-within) {
+  color: var(--color-ink);
+}
+
+a[href]:not(.icon-action) {
+  text-decoration: underline;
+  text-decoration-color: var(--color-muted);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+}
+
+a[href]:not(.icon-action):is(:hover, :focus-visible) {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  .action {
+    transition: color 0.15s var(--out);
+  }
+}
+
+.avatar {
+  --size: 0.875em;
+  --inset: 0.25em;
+  display: inline-block;
+  position: relative;
+  width: calc(var(--size) + 2 * var(--inset));
+  white-space: pre;
+  letter-spacing: calc(var(--size) + var(--inset));
+}
+
+.avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('../assets/face.png?inline') center calc(50% - 0.125em) / var(--size) auto
+    no-repeat;
+  image-rendering: pixelated;
+}
+
+@media (width < 40rem), (width < 48rem) and (orientation: portrait) {
+  main {
+    --branch: min(76vw, 23em, 34svh);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    row-gap: --spacing(1);
+    padding-block: --spacing(1);
+  }
+
+  .scene {
+    --petal-space: 2;
+    grid-area: auto;
+  }
+}

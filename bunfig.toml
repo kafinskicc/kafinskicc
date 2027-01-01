@@ -1,0 +1,6 @@
+[run]
+bun = true
+
+[fmt]
+printWidth = 100
+singleQuote = true

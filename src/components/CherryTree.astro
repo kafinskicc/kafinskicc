@@ -1,0 +1,83 @@
+---
+import tree from '../assets/cherry-tree.webp';
+
+const pixelsPerBlock = 16;
+const columns = tree.width / pixelsPerBlock;
+const petalOrigins: [number, number][] = [
+  [15, 94], [28, 114], [40, 118], [47, 118], [66, 114],
+  [73, 114], [80, 98], [104, 94], [117, 94], [126, 111],
+  [143, 110], [152, 110], [163, 113], [182, 128], [204, 142],
+];
+---
+
+<div
+  class="scene relative justify-self-end"
+  style={{ '--tree-columns': columns, '--pixels-per-block': pixelsPerBlock }}
+>
+  <img
+    id="tree"
+    class="h-auto w-full select-none"
+    src={tree.src}
+    width={tree.width}
+    height={tree.height}
+    alt=""
+    draggable="false"
+  />
+  <div class="petals pointer-events-none absolute motion-reduce:hidden" aria-hidden="true">
+    {petalOrigins.map(([x, y], i) => {
+      const duration = 8 + (i % 5);
+      const phase = ((i * 7) % petalOrigins.length) / petalOrigins.length;
+      return (
+        <i
+          class="absolute"
+          style={{
+            '--x': x,
+            '--y': y,
+            animationDuration: `${duration}s`,
+            animationDelay: `${-duration * phase}s`,
+          }}
+        ></i>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .scene {
+    --block: calc(var(--branch) / var(--tree-columns));
+    --pixel: calc(var(--block) / var(--pixels-per-block));
+    width: var(--branch);
+    padding-block-end: calc(var(--petal-space, 4) * var(--block));
+  }
+
+  #tree {
+    image-rendering: pixelated;
+  }
+
+  .petals {
+    container-type: size;
+    inset: 0;
+  }
+
+  .petals i {
+    --fall: min(5 * var(--block), 100cqh - var(--y) * var(--pixel));
+    left: calc(var(--x) * var(--pixel));
+    top: calc(var(--y) * var(--pixel));
+    width: calc(2 * var(--pixel));
+    height: var(--pixel);
+    background: #ffbbcb;
+    animation: fall linear infinite;
+  }
+
+  .petals i:nth-child(3n) { background: #ea859f; height: calc(2 * var(--pixel)); }
+  .petals i:nth-child(4n) { box-shadow: var(--pixel) var(--pixel) #e2829f; }
+
+  @keyframes fall {
+    0% { opacity: 0; transform: translate(0, 0); }
+    12% { opacity: .8; }
+    33% { transform: translate(calc(-12 * var(--pixel)), calc(.33 * var(--fall))); }
+    60% { transform: translate(calc(-8 * var(--pixel)), calc(.6 * var(--fall))); }
+    73% { opacity: .65; }
+    100% { opacity: 0; transform: translate(calc(-24 * var(--pixel)), var(--fall)); }
+  }
+</style>

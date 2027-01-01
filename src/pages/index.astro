@@ -1,0 +1,64 @@
+---
+import CherryTree from '../components/CherryTree.astro';
+import Contact from '../components/Contact.astro';
+import Lectern from '../components/Lectern.astro';
+import blossom from '../assets/blossom.svg?url';
+import shareImage from '../assets/kafinski.png';
+import '../styles/global.css';
+
+const name = 'Kafinski';
+const bio = 'I write software in Poland. My favourite part is the second draft.';
+const description = `I go by ${name}. ${bio} I made Lectern, four Minecraft typefaces for desktop and web.`;
+const home = new URL('/', Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class="scheme-dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>{name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={home} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={home.href} />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(shareImage.src, home).href} />
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
+    <meta property="og:image:alt" content={`${name}’s Minecraft portrait and name beside a flowering cherry branch.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={blossom} type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/nunito-basic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body class="bg-night font-[450] text-ink antialiased">
+    <main class="text-copy">
+      <CherryTree />
+      <div class="column text-pretty wrap-anywhere">
+        <header>
+          <h1 class="inline">
+            I go by<span class="inline-block max-w-full"><span class="avatar">{' '}</span><a
+              href={`https://namemc.com/profile/${name}`}
+              class="font-[650]"
+              aria-label={`${name} on NameMC`}
+            >{name}</a></span>{' '}
+            <span class="inline-block max-w-full"><small class="text-small text-muted">(kah-FEEN-skee)</small>.</span>
+          </h1>{' '}
+          <p class="inline">{bio}</p>
+        </header>
+        <section aria-label="Projects" class="projects">
+          <Lectern />
+        </section>
+        <Contact email="me@kafinski.cc" />
+      </div>
+    </main>
+  </body>
+</html>
